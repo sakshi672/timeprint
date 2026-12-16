@@ -1,0 +1,570 @@
+{
+  "base": {
+    "schemaVersion": 1,
+    "deviceId": "00000000-0000-4000-8000-000000000002",
+    "categories": [
+      {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "Work",
+        "color": "#4e806b"
+      }
+    ],
+    "events": [
+      {
+        "schemaVersion": 1,
+        "id": "00000000-0000-4000-8000-000000000001",
+        "deviceId": "00000000-0000-4000-8000-000000000002",
+        "start": "2026-12-11T09:00:00Z",
+        "end": "2026-12-11T10:00:00Z",
+        "timezone": "Asia/Kolkata",
+        "source": "manual",
+        "evidence": "confirmed",
+        "categoryId": "00000000-0000-4000-8000-000000000003",
+        "consentRevision": 0,
+        "secondary": false
+      }
+    ],
+    "corrections": [],
+    "rules": [],
+    "consent": {
+      "capture": false,
+      "sync": false,
+      "allowedApps": [],
+      "revision": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "legacy manual workspace",
+      "patches": [],
+      "valid": true
+    },
+    {
+      "name": "zero confidence is valid",
+      "patches": [
+        {
+          "path": ["events", 0, "confidence"],
+          "value": 0
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "full confidence is valid",
+      "patches": [
+        {
+          "path": ["events", 0, "confidence"],
+          "value": 1
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "confidence above one",
+      "patches": [
+        {
+          "path": ["events", 0, "confidence"],
+          "value": 1.01
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "null confidence is not unknown",
+      "patches": [
+        {
+          "path": ["events", 0, "confidence"],
+          "value": null
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "manual metadata rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "appId"],
+          "value": "editor.exe"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "private title rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "windowTitle"],
+          "value": "private"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "app observation with consent",
+      "patches": [
+        {
+          "path": ["consent"],
+          "value": {
+            "capture": true,
+            "sync": false,
+            "allowedApps": ["editor.exe"],
+            "revision": 1
+          }
+        },
+        {
+          "path": ["events", 0, "source"],
+          "value": "desktop"
+        },
+        {
+          "path": ["events", 0, "evidence"],
+          "value": "observed"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 1
+        },
+        {
+          "path": ["events", 0, "appId"],
+          "value": "editor.exe"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "observation outside allowlist",
+      "patches": [
+        {
+          "path": ["consent"],
+          "value": {
+            "capture": true,
+            "sync": false,
+            "allowedApps": ["editor.exe"],
+            "revision": 1
+          }
+        },
+        {
+          "path": ["events", 0, "source"],
+          "value": "desktop"
+        },
+        {
+          "path": ["events", 0, "evidence"],
+          "value": "observed"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 1
+        },
+        {
+          "path": ["events", 0, "appId"],
+          "value": "editor.exe"
+        },
+        {
+          "path": ["consent", "allowedApps"],
+          "value": []
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "observation without consent revision",
+      "patches": [
+        {
+          "path": ["consent"],
+          "value": {
+            "capture": true,
+            "sync": false,
+            "allowedApps": ["editor.exe"],
+            "revision": 1
+          }
+        },
+        {
+          "path": ["events", 0, "source"],
+          "value": "desktop"
+        },
+        {
+          "path": ["events", 0, "evidence"],
+          "value": "observed"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 1
+        },
+        {
+          "path": ["events", 0, "appId"],
+          "value": "editor.exe"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 0
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "observation references future consent",
+      "patches": [
+        {
+          "path": ["consent"],
+          "value": {
+            "capture": true,
+            "sync": false,
+            "allowedApps": ["editor.exe"],
+            "revision": 1
+          }
+        },
+        {
+          "path": ["events", 0, "source"],
+          "value": "desktop"
+        },
+        {
+          "path": ["events", 0, "evidence"],
+          "value": "observed"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 1
+        },
+        {
+          "path": ["events", 0, "appId"],
+          "value": "editor.exe"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 2
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "desktop requires observed evidence",
+      "patches": [
+        {
+          "path": ["consent"],
+          "value": {
+            "capture": true,
+            "sync": false,
+            "allowedApps": ["editor.exe"],
+            "revision": 1
+          }
+        },
+        {
+          "path": ["events", 0, "source"],
+          "value": "desktop"
+        },
+        {
+          "path": ["events", 0, "evidence"],
+          "value": "observed"
+        },
+        {
+          "path": ["events", 0, "consentRevision"],
+          "value": 1
+        },
+        {
+          "path": ["events", 0, "appId"],
+          "value": "editor.exe"
+        },
+        {
+          "path": ["events", 0, "evidence"],
+          "value": "estimated"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "duplicate allowlist entries",
+      "patches": [
+        {
+          "path": ["consent", "allowedApps"],
+          "value": ["editor.exe", "editor.exe"]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "enabled source requires revision",
+      "patches": [
+        {
+          "path": ["consent", "capture"],
+          "value": true
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "bad timezone rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "timezone"],
+          "value": "Invalid/Zone"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "timezone alias",
+      "patches": [
+        {
+          "path": ["events", 0, "timezone"],
+          "value": "Asia/Calcutta"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "timezone case",
+      "patches": [
+        {
+          "path": ["events", 0, "timezone"],
+          "value": "europe/london"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "wrong device rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "deviceId"],
+          "value": "00000000-0000-4000-8000-000000000001"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "non-RFC UUID variant rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "id"],
+          "value": "00000000-0000-4000-0000-000000000001"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "fixed offset is not an IANA zone",
+      "patches": [
+        {
+          "path": ["events", 0, "timezone"],
+          "value": "+05:30"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "dangling category rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "categoryId"],
+          "value": "00000000-0000-4000-8000-000000000001"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "duplicate event rejected",
+      "patches": [
+        {
+          "path": ["events"],
+          "value": [
+            {
+              "schemaVersion": 1,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "deviceId": "00000000-0000-4000-8000-000000000002",
+              "start": "2026-12-11T09:00:00Z",
+              "end": "2026-12-11T10:00:00Z",
+              "timezone": "Asia/Kolkata",
+              "source": "manual",
+              "evidence": "confirmed",
+              "categoryId": "00000000-0000-4000-8000-000000000003",
+              "consentRevision": 0,
+              "secondary": false
+            },
+            {
+              "schemaVersion": 1,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "deviceId": "00000000-0000-4000-8000-000000000002",
+              "start": "2026-12-11T09:00:00Z",
+              "end": "2026-12-11T10:00:00Z",
+              "timezone": "Asia/Kolkata",
+              "source": "manual",
+              "evidence": "confirmed",
+              "categoryId": "00000000-0000-4000-8000-000000000003",
+              "consentRevision": 0,
+              "secondary": false
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "reversed interval rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "end"],
+          "value": "2026-12-11T09:00:00Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "sub-millisecond boundaries use integer epoch milliseconds",
+      "patches": [
+        {
+          "path": ["events", 0, "start"],
+          "value": "2026-12-11T09:00:00.0009Z"
+        },
+        {
+          "path": ["events", 0, "end"],
+          "value": "2026-12-11T09:00:00.0012Z"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "lowercase timestamp rejected",
+      "patches": [
+        {
+          "path": ["events", 0, "start"],
+          "value": "2026-12-11t09:00:00Z"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "unsafe integer revision rejected",
+      "patches": [
+        {
+          "path": ["consent", "revision"],
+          "value": 9007199254740992
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "Unicode category names count code points",
+      "patches": [
+        {
+          "path": ["categories", 0, "name"],
+          "value": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "Unicode category length enforced",
+      "patches": [
+        {
+          "path": ["categories", 0, "name"],
+          "value": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "allowlisted mapping",
+      "patches": [
+        {
+          "path": ["consent", "allowedApps"],
+          "value": ["editor.exe"]
+        },
+        {
+          "path": ["rules"],
+          "value": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "appId": "editor.exe",
+              "categoryId": "00000000-0000-4000-8000-000000000003",
+              "effectiveFrom": "2026-12-11T09:00:00Z",
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "mapping outside allowlist",
+      "patches": [
+        {
+          "path": ["rules"],
+          "value": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "appId": "editor.exe",
+              "categoryId": "00000000-0000-4000-8000-000000000003",
+              "effectiveFrom": "2026-12-11T09:00:00Z",
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "suppression",
+      "patches": [
+        {
+          "path": ["corrections"],
+          "value": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "start": "2026-12-11T09:00:00Z",
+              "end": "2026-12-11T10:00:00Z",
+              "operation": "suppress",
+              "categoryId": null,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "valid": true
+    },
+    {
+      "name": "suppression cannot relabel",
+      "patches": [
+        {
+          "path": ["corrections"],
+          "value": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "start": "2026-12-11T09:00:00Z",
+              "end": "2026-12-11T10:00:00Z",
+              "operation": "suppress",
+              "categoryId": "00000000-0000-4000-8000-000000000003",
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "valid": false
+    },
+    {
+      "name": "duplicate correction revision",
+      "patches": [
+        {
+          "path": ["corrections"],
+          "value": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "start": "2026-12-11T09:00:00Z",
+              "end": "2026-12-11T10:00:00Z",
+              "operation": "suppress",
+              "categoryId": null,
+              "revision": 1
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "start": "2026-12-11T09:00:00Z",
+              "end": "2026-12-11T10:00:00Z",
+              "operation": "suppress",
+              "categoryId": null,
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "valid": false
+    }
+  ]
+}

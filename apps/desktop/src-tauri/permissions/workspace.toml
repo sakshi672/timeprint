@@ -1,0 +1,14 @@
+[[permission]]
+identifier = "allow-load-workspace"
+description = "Read the fixed local workspace record."
+commands.allow = ["load_workspace"]
+
+[[permission]]
+identifier = "allow-save-workspace"
+description = "Save a validated manual workspace to the fixed database."
+commands.allow = ["save_workspace"]
+
+[[permission]]
+identifier = "allow-clear-workspace"
+description = "Clear the local workspace record."
+commands.allow = ["clear_workspace"]

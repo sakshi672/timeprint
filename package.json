@@ -1,0 +1,31 @@
+{
+  "name": "timeprint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=22.14.0 <23"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @timeprint/web dev",
+    "dev:desktop": "pnpm --filter @timeprint/desktop dev",
+    "desktop": "pnpm --filter @timeprint/desktop tauri dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @timeprint/web build && playwright test",
+    "check": "pnpm typecheck && pnpm test && pnpm format:check",
+    "build": "pnpm --filter @timeprint/web build && pnpm --filter @timeprint/desktop build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "@types/react": "19.1.5",
+    "@types/react-dom": "19.1.5",
+    "@playwright/test": "1.65.2",
+    "prettier": "3.5.3",
+    "typescript": "5.8.3",
+    "vitest": "5.1.2"
+  }
+}

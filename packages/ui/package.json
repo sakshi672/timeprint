@@ -1,0 +1,16 @@
+{
+  "name": "@timeprint/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "@timeprint/contracts": "workspace:*",
+    "@timeprint/timeline": "workspace:*",
+    "@js-temporal/polyfill": "0.5.1",
+    "react": "19.3.1"
+  }
+}
